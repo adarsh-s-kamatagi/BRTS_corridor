@@ -1,0 +1,9 @@
+numpy>=1.23.0
+pandas>=1.5.0
+keplergl>=0.3.2
+
+# GPU-accelerated dataframes and graph analytics (RAPIDS).
+# Install via conda/mamba matched to your CUDA version — see
+# https://docs.rapids.ai/install — pip install may not work on all systems:
+# cudf-cu12
+# cugraph-cu12

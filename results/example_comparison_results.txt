@@ -1,0 +1,1080 @@
+=====================================================================================
+  BRT SPINE OPTIMISATION  -  EBC vs EVC COMPARISON REPORT
+  Ground-truth stations : 34  (data/station.txt)
+  Station match radius  : 250.0 m  (Haversine)
+  Catchment radius      : 1500.0 m
+  Min station separation: 500.0 m
+  Percentiles tested    : top [10, 15, 20, 25]%
+=====================================================================================
+
+ONE-TIME SETUP TIMINGS
+-------------------------------------------------------------------------------------
+  EVC eigenvector_centrality (GPU, 200 iter)  : 0.225 s
+  EBC load from CSV (pre-computed)            : 0.032309 s
+  NOTE: EBC requires O(n*m) offline computation not counted in pipeline
+        timings below. Include that cost for a fair total comparison.
+
+DETAILED RESULTS
+-------------------------------------------------------------------------------------
+
+  CONFIG : pure_ebc_top10pct
+  Score column : ebc_final   Top : 10%   Threshold >= 0.015325136581689386
+  Graph topology
+    Skeleton edges       : 8,766
+    Connected components : 94
+    LCC vertex count     : 4,091
+    Cost range           : [11.8064, 342488.36]
+    Geodiameter (cost)   : 1466948.6933
+    Geodiameter (phys)   : 57.379 km
+    Spine nodes          : 89
+    Spine road length    : 111.427 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 48
+    Total catchment pop  : 55,709
+    Avg catchment/stn    : 1,161
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 0 / 34  (0.0%)
+    Predicted stations   : 48
+  Matched GT stations (name  :  dist to nearest predicted)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=3844.1m)
+    [MISS] CBT Hubballi  (nearest=3586.5m)
+    [MISS] DR BR Ambedkar Circle  (nearest=4308.2m)
+    [MISS] HDMC  (nearest=4460.8m)
+    [MISS] Rani Chennamma Circle  (nearest=4790.1m)
+    [MISS] Hosur cross  (nearest=5528.7m)
+    [MISS] Hosur Regional bus station  (nearest=5857.4m)
+    [MISS] KIMS  (nearest=6217.7m)
+    [MISS] Vidyanagar  (nearest=6724.3m)
+    [MISS] BVB  (nearest=7280.6m)
+    [MISS] Unkal Cross  (nearest=7646.9m)
+    [MISS] Unkal Village  (nearest=8429.5m)
+    [MISS] Unkal Lake  (nearest=9137.0m)
+    [MISS] Bhairidevarkoppa  (nearest=9998.7m)
+    [MISS] shantinikethan  (nearest=10868.6m)
+    [MISS] APMC 3rd Gate  (nearest=11497.4m)
+    [MISS] Navanagar  (nearest=12479.0m)
+    [MISS] RTO  (nearest=13153.7m)
+    [MISS] ISKCON  (nearest=14030.4m)
+    [MISS] Rayapur  (nearest=14570.8m)
+    [MISS] KMF1  (nearest=15099.5m)
+    [MISS] Navalur Railway Station  (nearest=16084.7m)
+    [MISS] SDM Medical College  (nearest=16683.5m)
+    [MISS] Sattur  (nearest=17237.1m)
+    [MISS] Navalur  (nearest=18528.8m)
+    [MISS] Lakamanahalli  (nearest=19699.8m)
+    [MISS] Gandhinagar  (nearest=20529.4m)
+    [MISS] Vidyagiri  (nearest=20953.1m)
+    [MISS] Tollnaka  (nearest=21623.7m)
+    [MISS] Hosayellapur  (nearest=22058.2m)
+    [MISS] NTTF  (nearest=22523.5m)
+    [MISS] Dharwad Court Circle  (nearest=22841.5m)
+    [MISS] Jubliee Circle  (nearest=22981.6m)
+    [MISS] Dharwad BRTS Terminal  (nearest=22993.5m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.149      |  101,727
+    §5 Routing cost      : 0.038      |  8,766
+    §6 Poles (2x SSSP)   : 0.166      |  17,532
+    §7 Spine trace       : 0.011      |  89
+    §9 Stations (SSSP×n) : 29.500      |  8,273,529
+    TOTAL                : 29.864      |  8,401,643
+-------------------------------------------------------------------------------------
+
+  CONFIG : pure_evc_top10pct
+  Score column : evc_score   Top : 10%   Threshold >= 2.6799883926287293e-05
+  Graph topology
+    Skeleton edges       : 4,472
+    Connected components : 25
+    LCC vertex count     : 1,622
+    Cost range           : [7.8022, 53802603.15]
+    Geodiameter (cost)   : 158927768.4593
+    Geodiameter (phys)   : 11.468 km
+    Spine nodes          : 39
+    Spine road length    : 15.295 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 17
+    Total catchment pop  : 569,982
+    Avg catchment/stn    : 33,528
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 12 / 34  (35.3%)
+    Predicted stations   : 17
+  Matched GT stations (name  :  dist to nearest predicted)
+    [HIT]  Hosur Regional bus station  (45.2m)
+    [HIT]  Vidyanagar  (103.5m)
+    [HIT]  BVB  (73.6m)
+    [HIT]  Unkal Village  (98.0m)
+    [HIT]  Unkal Lake  (141.2m)
+    [HIT]  Bhairidevarkoppa  (107.5m)
+    [HIT]  shantinikethan  (199.4m)
+    [HIT]  APMC 3rd Gate  (230.5m)
+    [HIT]  Navanagar  (209.5m)
+    [HIT]  RTO  (79.0m)
+    [HIT]  Rayapur  (188.4m)
+    [HIT]  Navalur Railway Station  (110.1m)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=2097.0m)
+    [MISS] CBT Hubballi  (nearest=1932.1m)
+    [MISS] DR BR Ambedkar Circle  (nearest=1699.5m)
+    [MISS] HDMC  (nearest=1243.3m)
+    [MISS] Rani Chennamma Circle  (nearest=782.0m)
+    [MISS] Hosur cross  (nearest=378.9m)
+    [MISS] KIMS  (nearest=322.1m)
+    [MISS] Unkal Cross  (nearest=294.5m)
+    [MISS] ISKCON  (nearest=391.8m)
+    [MISS] KMF1  (nearest=726.9m)
+    [MISS] SDM Medical College  (nearest=752.2m)
+    [MISS] Sattur  (nearest=1109.2m)
+    [MISS] Navalur  (nearest=1099.6m)
+    [MISS] Lakamanahalli  (nearest=2167.6m)
+    [MISS] Gandhinagar  (nearest=2931.2m)
+    [MISS] Vidyagiri  (nearest=3306.3m)
+    [MISS] Tollnaka  (nearest=3910.3m)
+    [MISS] Hosayellapur  (nearest=4315.1m)
+    [MISS] NTTF  (nearest=4755.2m)
+    [MISS] Dharwad Court Circle  (nearest=5069.6m)
+    [MISS] Jubliee Circle  (nearest=5193.7m)
+    [MISS] Dharwad BRTS Terminal  (nearest=5197.7m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.040      |  97,433
+    §5 Routing cost      : 0.049      |  4,472
+    §6 Poles (2x SSSP)   : 0.100      |  8,944
+    §7 Spine trace       : 0.007      |  39
+    §9 Stations (SSSP×n) : 11.989      |  3,625,479
+    TOTAL                : 12.186      |  3,736,367
+-------------------------------------------------------------------------------------
+
+  CONFIG : adj_ebc_top10pct
+  Score column : adj_ebc   Top : 10%   Threshold >= 0.5853164103805129
+  Graph topology
+    Skeleton edges       : 7,356
+    Connected components : 184
+    LCC vertex count     : 3,412
+    Cost range           : [0.2551, 9126.10]
+    Geodiameter (cost)   : 40902.9482
+    Geodiameter (phys)   : 25.201 km
+    Spine nodes          : 31
+    Spine road length    : 51.285 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 21
+    Total catchment pop  : 8,443
+    Avg catchment/stn    : 402
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 0 / 34  (0.0%)
+    Predicted stations   : 21
+  Matched GT stations (name  :  dist to nearest predicted)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=28881.9m)
+    [MISS] CBT Hubballi  (nearest=29164.0m)
+    [MISS] DR BR Ambedkar Circle  (nearest=28421.1m)
+    [MISS] HDMC  (nearest=28308.7m)
+    [MISS] Rani Chennamma Circle  (nearest=27949.3m)
+    [MISS] Hosur cross  (nearest=27187.1m)
+    [MISS] Hosur Regional bus station  (nearest=26870.7m)
+    [MISS] KIMS  (nearest=26526.3m)
+    [MISS] Vidyanagar  (nearest=26034.7m)
+    [MISS] BVB  (nearest=25481.7m)
+    [MISS] Unkal Cross  (nearest=25120.4m)
+    [MISS] Unkal Village  (nearest=24349.1m)
+    [MISS] Unkal Lake  (nearest=23696.6m)
+    [MISS] Bhairidevarkoppa  (nearest=22819.2m)
+    [MISS] shantinikethan  (nearest=21926.5m)
+    [MISS] APMC 3rd Gate  (nearest=21256.3m)
+    [MISS] Navanagar  (nearest=20223.6m)
+    [MISS] RTO  (nearest=19542.2m)
+    [MISS] ISKCON  (nearest=18652.6m)
+    [MISS] Rayapur  (nearest=18103.8m)
+    [MISS] KMF1  (nearest=17572.6m)
+    [MISS] Navalur Railway Station  (nearest=16587.1m)
+    [MISS] SDM Medical College  (nearest=15985.5m)
+    [MISS] Sattur  (nearest=15430.8m)
+    [MISS] Navalur  (nearest=14137.6m)
+    [MISS] Lakamanahalli  (nearest=12970.0m)
+    [MISS] Gandhinagar  (nearest=12141.2m)
+    [MISS] Vidyagiri  (nearest=11715.4m)
+    [MISS] Tollnaka  (nearest=11042.8m)
+    [MISS] Hosayellapur  (nearest=10609.6m)
+    [MISS] NTTF  (nearest=10148.0m)
+    [MISS] Dharwad Court Circle  (nearest=9830.6m)
+    [MISS] Jubliee Circle  (nearest=9699.8m)
+    [MISS] Dharwad BRTS Terminal  (nearest=9710.8m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.037      |  100,317
+    §5 Routing cost      : 0.064      |  7,356
+    §6 Poles (2x SSSP)   : 0.200      |  14,712
+    §7 Spine trace       : 0.025      |  31
+    §9 Stations (SSSP×n) : 12.437      |  2,881,791
+    TOTAL                : 12.763      |  3,004,207
+-------------------------------------------------------------------------------------
+
+  CONFIG : adj_evc_top10pct
+  Score column : adj_evc   Top : 10%   Threshold >= 0.0012880727714840578
+  Graph topology
+    Skeleton edges       : 5,318
+    Connected components : 20
+    LCC vertex count     : 1,904
+    Cost range           : [0.1409, 654990.58]
+    Geodiameter (cost)   : 2689246.5840
+    Geodiameter (phys)   : 8.936 km
+    Spine nodes          : 57
+    Spine road length    : 16.055 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 18
+    Total catchment pop  : 699,150
+    Avg catchment/stn    : 38,842
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 12 / 34  (35.3%)
+    Predicted stations   : 18
+  Matched GT stations (name  :  dist to nearest predicted)
+    [HIT]  Hosur Regional bus station  (45.2m)
+    [HIT]  Vidyanagar  (103.5m)
+    [HIT]  BVB  (73.6m)
+    [HIT]  Unkal Village  (98.0m)
+    [HIT]  Unkal Lake  (141.2m)
+    [HIT]  Bhairidevarkoppa  (107.5m)
+    [HIT]  shantinikethan  (199.4m)
+    [HIT]  APMC 3rd Gate  (230.5m)
+    [HIT]  Navanagar  (209.5m)
+    [HIT]  RTO  (79.0m)
+    [HIT]  Rayapur  (188.4m)
+    [HIT]  Navalur Railway Station  (111.1m)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=2097.0m)
+    [MISS] CBT Hubballi  (nearest=1932.1m)
+    [MISS] DR BR Ambedkar Circle  (nearest=1699.5m)
+    [MISS] HDMC  (nearest=1243.3m)
+    [MISS] Rani Chennamma Circle  (nearest=782.0m)
+    [MISS] Hosur cross  (nearest=378.9m)
+    [MISS] KIMS  (nearest=322.1m)
+    [MISS] Unkal Cross  (nearest=294.5m)
+    [MISS] ISKCON  (nearest=391.8m)
+    [MISS] KMF1  (nearest=726.9m)
+    [MISS] SDM Medical College  (nearest=753.8m)
+    [MISS] Sattur  (nearest=1402.3m)
+    [MISS] Navalur  (nearest=2594.0m)
+    [MISS] Lakamanahalli  (nearest=3783.8m)
+    [MISS] Gandhinagar  (nearest=4604.9m)
+    [MISS] Vidyagiri  (nearest=5013.8m)
+    [MISS] Tollnaka  (nearest=5662.0m)
+    [MISS] Hosayellapur  (nearest=6086.5m)
+    [MISS] NTTF  (nearest=6544.7m)
+    [MISS] Dharwad Court Circle  (nearest=6862.4m)
+    [MISS] Jubliee Circle  (nearest=7002.5m)
+    [MISS] Dharwad BRTS Terminal  (nearest=7022.1m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.037      |  98,279
+    §5 Routing cost      : 0.039      |  5,318
+    §6 Poles (2x SSSP)   : 0.122      |  10,636
+    §7 Spine trace       : 0.007      |  57
+    §9 Stations (SSSP×n) : 18.052      |  5,298,777
+    TOTAL                : 18.258      |  5,413,067
+-------------------------------------------------------------------------------------
+
+  CONFIG : pure_ebc_top15pct
+  Score column : ebc_final   Top : 15%   Threshold >= 0.008403803113970541
+  Graph topology
+    Skeleton edges       : 13,514
+    Connected components : 85
+    LCC vertex count     : 6,248
+    Cost range           : [11.8064, 686480.59]
+    Geodiameter (cost)   : 2507873.7613
+    Geodiameter (phys)   : 53.187 km
+    Spine nodes          : 114
+    Spine road length    : 116.379 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 58
+    Total catchment pop  : 162,588
+    Avg catchment/stn    : 2,803
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 0 / 34  (0.0%)
+    Predicted stations   : 58
+  Matched GT stations (name  :  dist to nearest predicted)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=3608.0m)
+    [MISS] CBT Hubballi  (nearest=2955.5m)
+    [MISS] DR BR Ambedkar Circle  (nearest=3760.4m)
+    [MISS] HDMC  (nearest=3328.6m)
+    [MISS] Rani Chennamma Circle  (nearest=3071.1m)
+    [MISS] Hosur cross  (nearest=3199.5m)
+    [MISS] Hosur Regional bus station  (nearest=3429.8m)
+    [MISS] KIMS  (nearest=3706.3m)
+    [MISS] Vidyanagar  (nearest=4105.5m)
+    [MISS] BVB  (nearest=4491.1m)
+    [MISS] Unkal Cross  (nearest=4663.4m)
+    [MISS] Unkal Village  (nearest=5031.6m)
+    [MISS] Unkal Lake  (nearest=5551.2m)
+    [MISS] Bhairidevarkoppa  (nearest=5711.5m)
+    [MISS] shantinikethan  (nearest=5721.0m)
+    [MISS] APMC 3rd Gate  (nearest=5642.6m)
+    [MISS] Navanagar  (nearest=5336.7m)
+    [MISS] RTO  (nearest=5362.1m)
+    [MISS] ISKCON  (nearest=5439.1m)
+    [MISS] Rayapur  (nearest=5375.5m)
+    [MISS] KMF1  (nearest=5215.4m)
+    [MISS] Navalur Railway Station  (nearest=5145.4m)
+    [MISS] SDM Medical College  (nearest=4950.7m)
+    [MISS] Sattur  (nearest=4662.9m)
+    [MISS] Navalur  (nearest=4606.8m)
+    [MISS] Lakamanahalli  (nearest=4530.8m)
+    [MISS] Gandhinagar  (nearest=4783.4m)
+    [MISS] Vidyagiri  (nearest=5041.3m)
+    [MISS] Tollnaka  (nearest=5135.2m)
+    [MISS] Hosayellapur  (nearest=4839.2m)
+    [MISS] NTTF  (nearest=4567.3m)
+    [MISS] Dharwad Court Circle  (nearest=4344.0m)
+    [MISS] Jubliee Circle  (nearest=4373.4m)
+    [MISS] Dharwad BRTS Terminal  (nearest=4538.5m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.037      |  106,475
+    §5 Routing cost      : 0.038      |  13,514
+    §6 Poles (2x SSSP)   : 0.164      |  27,028
+    §7 Spine trace       : 0.013      |  114
+    §9 Stations (SSSP×n) : 41.366      |  10,597,554
+    TOTAL                : 41.618      |  10,744,685
+-------------------------------------------------------------------------------------
+
+  CONFIG : pure_evc_top15pct
+  Score column : evc_score   Top : 15%   Threshold >= 1.0250361810903996e-05
+  Graph topology
+    Skeleton edges       : 6,533
+    Connected components : 38
+    LCC vertex count     : 2,353
+    Cost range           : [7.8022, 60333449.52]
+    Geodiameter (cost)   : 233004999.5713
+    Geodiameter (phys)   : 11.530 km
+    Spine nodes          : 60
+    Spine road length    : 17.338 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 19
+    Total catchment pop  : 699,281
+    Avg catchment/stn    : 36,804
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 12 / 34  (35.3%)
+    Predicted stations   : 19
+  Matched GT stations (name  :  dist to nearest predicted)
+    [HIT]  Hosur Regional bus station  (45.2m)
+    [HIT]  Vidyanagar  (103.5m)
+    [HIT]  BVB  (73.6m)
+    [HIT]  Unkal Village  (98.0m)
+    [HIT]  Unkal Lake  (141.2m)
+    [HIT]  Bhairidevarkoppa  (107.5m)
+    [HIT]  shantinikethan  (199.4m)
+    [HIT]  APMC 3rd Gate  (230.5m)
+    [HIT]  Navanagar  (209.5m)
+    [HIT]  RTO  (79.0m)
+    [HIT]  Rayapur  (188.4m)
+    [HIT]  Navalur Railway Station  (111.1m)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=2097.0m)
+    [MISS] CBT Hubballi  (nearest=1932.1m)
+    [MISS] DR BR Ambedkar Circle  (nearest=1699.5m)
+    [MISS] HDMC  (nearest=1243.3m)
+    [MISS] Rani Chennamma Circle  (nearest=782.0m)
+    [MISS] Hosur cross  (nearest=378.9m)
+    [MISS] KIMS  (nearest=322.1m)
+    [MISS] Unkal Cross  (nearest=294.5m)
+    [MISS] ISKCON  (nearest=391.8m)
+    [MISS] KMF1  (nearest=726.9m)
+    [MISS] SDM Medical College  (nearest=753.8m)
+    [MISS] Sattur  (nearest=1160.9m)
+    [MISS] Navalur  (nearest=783.3m)
+    [MISS] Lakamanahalli  (nearest=1827.6m)
+    [MISS] Gandhinagar  (nearest=2595.7m)
+    [MISS] Vidyagiri  (nearest=2975.6m)
+    [MISS] Tollnaka  (nearest=3589.2m)
+    [MISS] Hosayellapur  (nearest=3999.8m)
+    [MISS] NTTF  (nearest=4446.5m)
+    [MISS] Dharwad Court Circle  (nearest=4762.4m)
+    [MISS] Jubliee Circle  (nearest=4894.0m)
+    [MISS] Dharwad BRTS Terminal  (nearest=4907.9m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.035      |  99,494
+    §5 Routing cost      : 0.037      |  6,533
+    §6 Poles (2x SSSP)   : 0.114      |  13,066
+    §7 Spine trace       : 0.007      |  60
+    §9 Stations (SSSP×n) : 18.845      |  5,577,660
+    TOTAL                : 19.038      |  5,696,813
+-------------------------------------------------------------------------------------
+
+  CONFIG : adj_ebc_top15pct
+  Score column : adj_ebc   Top : 15%   Threshold >= 0.33581071824760467
+  Graph topology
+    Skeleton edges       : 11,772
+    Connected components : 203
+    LCC vertex count     : 5,370
+    Cost range           : [0.2551, 19872.30]
+    Geodiameter (cost)   : 92092.8288
+    Geodiameter (phys)   : 25.158 km
+    Spine nodes          : 175
+    Spine road length    : 111.684 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 74
+    Total catchment pop  : 1,361,499
+    Avg catchment/stn    : 18,399
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 20 / 34  (58.8%)
+    Predicted stations   : 74
+  Matched GT stations (name  :  dist to nearest predicted)
+    [HIT]  Hosur Regional bus station  (45.2m)
+    [HIT]  Vidyanagar  (103.5m)
+    [HIT]  BVB  (73.6m)
+    [HIT]  Unkal Village  (98.0m)
+    [HIT]  Unkal Lake  (138.0m)
+    [HIT]  Bhairidevarkoppa  (101.5m)
+    [HIT]  shantinikethan  (199.4m)
+    [HIT]  APMC 3rd Gate  (230.5m)
+    [HIT]  Navanagar  (209.5m)
+    [HIT]  RTO  (79.0m)
+    [HIT]  Rayapur  (188.4m)
+    [HIT]  Navalur Railway Station  (110.1m)
+    [HIT]  Sattur  (201.1m)
+    [HIT]  Navalur  (117.6m)
+    [HIT]  Gandhinagar  (94.4m)
+    [HIT]  Vidyagiri  (228.1m)
+    [HIT]  Tollnaka  (156.3m)
+    [HIT]  NTTF  (232.9m)
+    [HIT]  Jubliee Circle  (88.0m)
+    [HIT]  Dharwad BRTS Terminal  (214.1m)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=1869.3m)
+    [MISS] CBT Hubballi  (nearest=1541.7m)
+    [MISS] DR BR Ambedkar Circle  (nearest=1573.0m)
+    [MISS] HDMC  (nearest=1082.6m)
+    [MISS] Rani Chennamma Circle  (nearest=687.7m)
+    [MISS] Hosur cross  (nearest=378.9m)
+    [MISS] KIMS  (nearest=322.1m)
+    [MISS] Unkal Cross  (nearest=294.5m)
+    [MISS] ISKCON  (nearest=391.8m)
+    [MISS] KMF1  (nearest=726.9m)
+    [MISS] SDM Medical College  (nearest=454.3m)
+    [MISS] Lakamanahalli  (nearest=742.5m)
+    [MISS] Hosayellapur  (nearest=270.2m)
+    [MISS] Dharwad Court Circle  (nearest=360.9m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.042      |  104,733
+    §5 Routing cost      : 0.036      |  11,772
+    §6 Poles (2x SSSP)   : 0.221      |  23,544
+    §7 Spine trace       : 0.018      |  175
+    §9 Stations (SSSP×n) : 59.996      |  16,268,175
+    TOTAL                : 60.313      |  16,408,399
+-------------------------------------------------------------------------------------
+
+  CONFIG : adj_evc_top15pct
+  Score column : adj_evc   Top : 15%   Threshold >= 0.0004878382979226371
+  Graph topology
+    Skeleton edges       : 7,498
+    Connected components : 35
+    LCC vertex count     : 2,672
+    Cost range           : [0.1409, 1750688.98]
+    Geodiameter (cost)   : 5493573.3009
+    Geodiameter (phys)   : 12.357 km
+    Spine nodes          : 67
+    Spine road length    : 17.578 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 19
+    Total catchment pop  : 745,678
+    Avg catchment/stn    : 39,246
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 12 / 34  (35.3%)
+    Predicted stations   : 19
+  Matched GT stations (name  :  dist to nearest predicted)
+    [HIT]  Hosur Regional bus station  (45.2m)
+    [HIT]  Vidyanagar  (103.5m)
+    [HIT]  BVB  (73.6m)
+    [HIT]  Unkal Village  (98.0m)
+    [HIT]  Unkal Lake  (141.2m)
+    [HIT]  Bhairidevarkoppa  (107.5m)
+    [HIT]  shantinikethan  (199.4m)
+    [HIT]  APMC 3rd Gate  (230.5m)
+    [HIT]  Navanagar  (209.5m)
+    [HIT]  RTO  (79.0m)
+    [HIT]  Rayapur  (188.4m)
+    [HIT]  Navalur Railway Station  (110.1m)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=2097.0m)
+    [MISS] CBT Hubballi  (nearest=1932.1m)
+    [MISS] DR BR Ambedkar Circle  (nearest=1699.5m)
+    [MISS] HDMC  (nearest=1243.3m)
+    [MISS] Rani Chennamma Circle  (nearest=782.0m)
+    [MISS] Hosur cross  (nearest=378.9m)
+    [MISS] KIMS  (nearest=322.1m)
+    [MISS] Unkal Cross  (nearest=294.5m)
+    [MISS] ISKCON  (nearest=391.8m)
+    [MISS] KMF1  (nearest=726.9m)
+    [MISS] SDM Medical College  (nearest=752.2m)
+    [MISS] Sattur  (nearest=1240.5m)
+    [MISS] Navalur  (nearest=1222.2m)
+    [MISS] Lakamanahalli  (nearest=2250.9m)
+    [MISS] Gandhinagar  (nearest=2996.5m)
+    [MISS] Vidyagiri  (nearest=3361.7m)
+    [MISS] Tollnaka  (nearest=3951.3m)
+    [MISS] Hosayellapur  (nearest=4348.6m)
+    [MISS] NTTF  (nearest=4781.2m)
+    [MISS] Dharwad Court Circle  (nearest=5093.7m)
+    [MISS] Jubliee Circle  (nearest=5210.6m)
+    [MISS] Dharwad BRTS Terminal  (nearest=5206.1m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.038      |  100,459
+    §5 Routing cost      : 0.040      |  7,498
+    §6 Poles (2x SSSP)   : 0.126      |  14,996
+    §7 Spine trace       : 0.008      |  67
+    §9 Stations (SSSP×n) : 20.778      |  6,228,387
+    TOTAL                : 20.990      |  6,351,407
+-------------------------------------------------------------------------------------
+
+  CONFIG : pure_ebc_top20pct
+  Score column : ebc_final   Top : 20%   Threshold >= 0.005471435922845161
+  Graph topology
+    Skeleton edges       : 18,176
+    Connected components : 114
+    LCC vertex count     : 8,338
+    Cost range           : [11.8064, 1016235.47]
+    Geodiameter (cost)   : 3486016.4610
+    Geodiameter (phys)   : 26.116 km
+    Spine nodes          : 29
+    Spine road length    : 52.001 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 18
+    Total catchment pop  : 44,202
+    Avg catchment/stn    : 2,456
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 0 / 34  (0.0%)
+    Predicted stations   : 18
+  Matched GT stations (name  :  dist to nearest predicted)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=23709.2m)
+    [MISS] CBT Hubballi  (nearest=23993.7m)
+    [MISS] DR BR Ambedkar Circle  (nearest=24124.5m)
+    [MISS] HDMC  (nearest=24563.0m)
+    [MISS] Rani Chennamma Circle  (nearest=25024.2m)
+    [MISS] Hosur cross  (nearest=25696.3m)
+    [MISS] Hosur Regional bus station  (nearest=25897.0m)
+    [MISS] KIMS  (nearest=26114.1m)
+    [MISS] Vidyanagar  (nearest=26444.0m)
+    [MISS] BVB  (nearest=26884.3m)
+    [MISS] Unkal Cross  (nearest=27160.7m)
+    [MISS] Unkal Village  (nearest=27759.4m)
+    [MISS] Unkal Lake  (nearest=28138.9m)
+    [MISS] Bhairidevarkoppa  (nearest=28936.8m)
+    [MISS] shantinikethan  (nearest=29783.8m)
+    [MISS] APMC 3rd Gate  (nearest=30473.2m)
+    [MISS] Navanagar  (nearest=31561.1m)
+    [MISS] RTO  (nearest=32192.9m)
+    [MISS] ISKCON  (nearest=33060.7m)
+    [MISS] Rayapur  (nearest=33633.4m)
+    [MISS] KMF1  (nearest=34148.0m)
+    [MISS] Navalur Railway Station  (nearest=35031.5m)
+    [MISS] SDM Medical College  (nearest=35671.0m)
+    [MISS] Sattur  (nearest=36323.5m)
+    [MISS] Navalur  (nearest=37412.1m)
+    [MISS] Lakamanahalli  (nearest=38557.9m)
+    [MISS] Gandhinagar  (nearest=39315.3m)
+    [MISS] Vidyagiri  (nearest=39665.5m)
+    [MISS] Tollnaka  (nearest=40197.2m)
+    [MISS] Hosayellapur  (nearest=40541.9m)
+    [MISS] NTTF  (nearest=40902.9m)
+    [MISS] Dharwad Court Circle  (nearest=41185.8m)
+    [MISS] Jubliee Circle  (nearest=41223.8m)
+    [MISS] Dharwad BRTS Terminal  (nearest=41120.1m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.045      |  111,137
+    §5 Routing cost      : 0.035      |  18,176
+    §6 Poles (2x SSSP)   : 0.162      |  36,352
+    §7 Spine trace       : 0.012      |  29
+    §9 Stations (SSSP×n) : 11.507      |  2,695,869
+    TOTAL                : 11.762      |  2,861,563
+-------------------------------------------------------------------------------------
+
+  CONFIG : pure_evc_top20pct
+  Score column : evc_score   Top : 20%   Threshold >= 5.174390025786124e-06
+  Graph topology
+    Skeleton edges       : 8,618
+    Connected components : 45
+    LCC vertex count     : 3,063
+    Cost range           : [7.8022, 71412764.36]
+    Geodiameter (cost)   : 345769964.3751
+    Geodiameter (phys)   : 19.360 km
+    Spine nodes          : 87
+    Spine road length    : 24.730 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 28
+    Total catchment pop  : 1,088,231
+    Avg catchment/stn    : 38,865
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 20 / 34  (58.8%)
+    Predicted stations   : 28
+  Matched GT stations (name  :  dist to nearest predicted)
+    [HIT]  Hosur Regional bus station  (45.2m)
+    [HIT]  Vidyanagar  (103.5m)
+    [HIT]  BVB  (73.6m)
+    [HIT]  Unkal Village  (98.0m)
+    [HIT]  Unkal Lake  (141.2m)
+    [HIT]  Bhairidevarkoppa  (107.5m)
+    [HIT]  shantinikethan  (199.4m)
+    [HIT]  APMC 3rd Gate  (230.5m)
+    [HIT]  Navanagar  (209.5m)
+    [HIT]  RTO  (79.0m)
+    [HIT]  Rayapur  (188.4m)
+    [HIT]  Navalur Railway Station  (110.1m)
+    [HIT]  Sattur  (201.1m)
+    [HIT]  Navalur  (117.6m)
+    [HIT]  Gandhinagar  (87.1m)
+    [HIT]  Vidyagiri  (228.1m)
+    [HIT]  Tollnaka  (156.3m)
+    [HIT]  NTTF  (232.9m)
+    [HIT]  Jubliee Circle  (88.0m)
+    [HIT]  Dharwad BRTS Terminal  (214.1m)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=2097.0m)
+    [MISS] CBT Hubballi  (nearest=1932.1m)
+    [MISS] DR BR Ambedkar Circle  (nearest=1699.5m)
+    [MISS] HDMC  (nearest=1243.3m)
+    [MISS] Rani Chennamma Circle  (nearest=782.0m)
+    [MISS] Hosur cross  (nearest=378.9m)
+    [MISS] KIMS  (nearest=322.1m)
+    [MISS] Unkal Cross  (nearest=294.5m)
+    [MISS] ISKCON  (nearest=391.8m)
+    [MISS] KMF1  (nearest=726.9m)
+    [MISS] SDM Medical College  (nearest=454.3m)
+    [MISS] Lakamanahalli  (nearest=746.1m)
+    [MISS] Hosayellapur  (nearest=270.2m)
+    [MISS] Dharwad Court Circle  (nearest=360.9m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.038      |  101,579
+    §5 Routing cost      : 0.035      |  8,618
+    §6 Poles (2x SSSP)   : 0.127      |  17,236
+    §7 Spine trace       : 0.008      |  87
+    §9 Stations (SSSP×n) : 28.252      |  8,087,607
+    TOTAL                : 28.460      |  8,215,127
+-------------------------------------------------------------------------------------
+
+  CONFIG : adj_ebc_top20pct
+  Score column : adj_ebc   Top : 20%   Threshold >= 0.21752665009580144
+  Graph topology
+    Skeleton edges       : 15,806
+    Connected components : 231
+    LCC vertex count     : 7,124
+    Cost range           : [0.2551, 19872.30]
+    Geodiameter (cost)   : 120204.0371
+    Geodiameter (phys)   : 47.901 km
+    Spine nodes          : 180
+    Spine road length    : 111.717 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 72
+    Total catchment pop  : 1,374,307
+    Avg catchment/stn    : 19,088
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 20 / 34  (58.8%)
+    Predicted stations   : 72
+  Matched GT stations (name  :  dist to nearest predicted)
+    [HIT]  Hosur Regional bus station  (45.2m)
+    [HIT]  Vidyanagar  (103.5m)
+    [HIT]  BVB  (73.6m)
+    [HIT]  Unkal Village  (98.0m)
+    [HIT]  Unkal Lake  (138.0m)
+    [HIT]  Bhairidevarkoppa  (101.5m)
+    [HIT]  shantinikethan  (199.4m)
+    [HIT]  APMC 3rd Gate  (230.5m)
+    [HIT]  Navanagar  (209.5m)
+    [HIT]  RTO  (79.0m)
+    [HIT]  Rayapur  (188.4m)
+    [HIT]  Navalur Railway Station  (110.1m)
+    [HIT]  Sattur  (201.1m)
+    [HIT]  Navalur  (117.6m)
+    [HIT]  Gandhinagar  (94.4m)
+    [HIT]  Vidyagiri  (228.1m)
+    [HIT]  Tollnaka  (156.3m)
+    [HIT]  NTTF  (232.9m)
+    [HIT]  Jubliee Circle  (88.0m)
+    [HIT]  Dharwad BRTS Terminal  (214.1m)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=1869.3m)
+    [MISS] CBT Hubballi  (nearest=1541.7m)
+    [MISS] DR BR Ambedkar Circle  (nearest=1573.0m)
+    [MISS] HDMC  (nearest=1082.6m)
+    [MISS] Rani Chennamma Circle  (nearest=687.7m)
+    [MISS] Hosur cross  (nearest=378.9m)
+    [MISS] KIMS  (nearest=322.1m)
+    [MISS] Unkal Cross  (nearest=294.5m)
+    [MISS] ISKCON  (nearest=391.8m)
+    [MISS] KMF1  (nearest=726.9m)
+    [MISS] SDM Medical College  (nearest=454.3m)
+    [MISS] Lakamanahalli  (nearest=742.5m)
+    [MISS] Hosayellapur  (nearest=270.2m)
+    [MISS] Dharwad Court Circle  (nearest=360.9m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.044      |  108,767
+    §5 Routing cost      : 0.040      |  15,806
+    §6 Poles (2x SSSP)   : 0.211      |  31,612
+    §7 Spine trace       : 0.015      |  180
+    §9 Stations (SSSP×n) : 61.275      |  16,732,980
+    TOTAL                : 61.585      |  16,889,345
+-------------------------------------------------------------------------------------
+
+  CONFIG : adj_evc_top20pct
+  Score column : adj_evc   Top : 20%   Threshold >= 0.00022716999100626709
+  Graph topology
+    Skeleton edges       : 9,673
+    Connected components : 37
+    LCC vertex count     : 3,446
+    Cost range           : [0.1409, 1870979.73]
+    Geodiameter (cost)   : 7433822.8635
+    Geodiameter (phys)   : 8.860 km
+    Spine nodes          : 71
+    Spine road length    : 18.181 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 20
+    Total catchment pop  : 850,991
+    Avg catchment/stn    : 42,550
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 12 / 34  (35.3%)
+    Predicted stations   : 20
+  Matched GT stations (name  :  dist to nearest predicted)
+    [HIT]  Hosur Regional bus station  (45.2m)
+    [HIT]  Vidyanagar  (103.5m)
+    [HIT]  BVB  (73.6m)
+    [HIT]  Unkal Village  (98.0m)
+    [HIT]  Unkal Lake  (141.2m)
+    [HIT]  Bhairidevarkoppa  (107.5m)
+    [HIT]  shantinikethan  (199.4m)
+    [HIT]  APMC 3rd Gate  (230.5m)
+    [HIT]  Navanagar  (209.5m)
+    [HIT]  RTO  (79.0m)
+    [HIT]  Rayapur  (188.4m)
+    [HIT]  Navalur Railway Station  (110.1m)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=2097.0m)
+    [MISS] CBT Hubballi  (nearest=1932.1m)
+    [MISS] DR BR Ambedkar Circle  (nearest=1699.5m)
+    [MISS] HDMC  (nearest=1243.3m)
+    [MISS] Rani Chennamma Circle  (nearest=782.0m)
+    [MISS] Hosur cross  (nearest=378.9m)
+    [MISS] KIMS  (nearest=322.1m)
+    [MISS] Unkal Cross  (nearest=294.5m)
+    [MISS] ISKCON  (nearest=391.8m)
+    [MISS] KMF1  (nearest=726.9m)
+    [MISS] SDM Medical College  (nearest=445.8m)
+    [MISS] Sattur  (nearest=564.7m)
+    [MISS] Navalur  (nearest=1863.7m)
+    [MISS] Lakamanahalli  (nearest=3018.3m)
+    [MISS] Gandhinagar  (nearest=3847.7m)
+    [MISS] Vidyagiri  (nearest=4272.8m)
+    [MISS] Tollnaka  (nearest=4950.3m)
+    [MISS] Hosayellapur  (nearest=5391.3m)
+    [MISS] NTTF  (nearest=5867.9m)
+    [MISS] Dharwad Court Circle  (nearest=6187.1m)
+    [MISS] Jubliee Circle  (nearest=6353.2m)
+    [MISS] Dharwad BRTS Terminal  (nearest=6406.6m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.041      |  102,634
+    §5 Routing cost      : 0.037      |  9,673
+    §6 Poles (2x SSSP)   : 0.129      |  19,346
+    §7 Spine trace       : 0.009      |  71
+    §9 Stations (SSSP×n) : 22.924      |  6,600,231
+    TOTAL                : 23.140      |  6,731,955
+-------------------------------------------------------------------------------------
+
+  CONFIG : pure_ebc_top25pct
+  Score column : ebc_final   Top : 25%   Threshold >= 0.0038635122571812164
+  Graph topology
+    Skeleton edges       : 22,784
+    Connected components : 134
+    LCC vertex count     : 10,376
+    Cost range           : [11.8064, 1016235.47]
+    Geodiameter (cost)   : 4197388.3224
+    Geodiameter (phys)   : 45.690 km
+    Spine nodes          : 77
+    Spine road length    : 94.614 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 44
+    Total catchment pop  : 31,884
+    Avg catchment/stn    : 725
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 0 / 34  (0.0%)
+    Predicted stations   : 44
+  Matched GT stations (name  :  dist to nearest predicted)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=3844.1m)
+    [MISS] CBT Hubballi  (nearest=3586.5m)
+    [MISS] DR BR Ambedkar Circle  (nearest=4308.2m)
+    [MISS] HDMC  (nearest=4460.8m)
+    [MISS] Rani Chennamma Circle  (nearest=4790.1m)
+    [MISS] Hosur cross  (nearest=5528.7m)
+    [MISS] Hosur Regional bus station  (nearest=5857.4m)
+    [MISS] KIMS  (nearest=6217.7m)
+    [MISS] Vidyanagar  (nearest=6724.3m)
+    [MISS] BVB  (nearest=7280.6m)
+    [MISS] Unkal Cross  (nearest=7646.9m)
+    [MISS] Unkal Village  (nearest=8429.5m)
+    [MISS] Unkal Lake  (nearest=9137.0m)
+    [MISS] Bhairidevarkoppa  (nearest=9998.7m)
+    [MISS] shantinikethan  (nearest=10868.6m)
+    [MISS] APMC 3rd Gate  (nearest=11497.4m)
+    [MISS] Navanagar  (nearest=12479.0m)
+    [MISS] RTO  (nearest=13153.7m)
+    [MISS] ISKCON  (nearest=14030.4m)
+    [MISS] Rayapur  (nearest=14570.8m)
+    [MISS] KMF1  (nearest=15099.5m)
+    [MISS] Navalur Railway Station  (nearest=16084.7m)
+    [MISS] SDM Medical College  (nearest=16683.5m)
+    [MISS] Sattur  (nearest=17237.1m)
+    [MISS] Navalur  (nearest=18528.8m)
+    [MISS] Lakamanahalli  (nearest=19699.8m)
+    [MISS] Gandhinagar  (nearest=20529.4m)
+    [MISS] Vidyagiri  (nearest=20953.1m)
+    [MISS] Tollnaka  (nearest=21623.7m)
+    [MISS] Hosayellapur  (nearest=22058.2m)
+    [MISS] NTTF  (nearest=22523.5m)
+    [MISS] Dharwad Court Circle  (nearest=22841.5m)
+    [MISS] Jubliee Circle  (nearest=22981.6m)
+    [MISS] Dharwad BRTS Terminal  (nearest=22993.5m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.042      |  115,745
+    §5 Routing cost      : 0.035      |  22,784
+    §6 Poles (2x SSSP)   : 0.164      |  45,568
+    §7 Spine trace       : 0.018      |  77
+    §9 Stations (SSSP×n) : 27.864      |  7,157,997
+    TOTAL                : 28.123      |  7,342,171
+-------------------------------------------------------------------------------------
+
+  CONFIG : pure_evc_top25pct
+  Score column : evc_score   Top : 25%   Threshold >= 2.83071540252422e-06
+  Graph topology
+    Skeleton edges       : 11,779
+    Connected components : 47
+    LCC vertex count     : 4,199
+    Cost range           : [7.8022, 745640566.49]
+    Geodiameter (cost)   : 1621234604.5998
+    Geodiameter (phys)   : 8.231 km
+    Spine nodes          : 70
+    Spine road length    : 14.719 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 11
+    Total catchment pop  : 95,910
+    Avg catchment/stn    : 8,719
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 2 / 34  (5.9%)
+    Predicted stations   : 11
+  Matched GT stations (name  :  dist to nearest predicted)
+    [HIT]  Rayapur  (188.4m)
+    [HIT]  Navalur Railway Station  (110.1m)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=9006.5m)
+    [MISS] CBT Hubballi  (nearest=9202.5m)
+    [MISS] DR BR Ambedkar Circle  (nearest=8522.4m)
+    [MISS] HDMC  (nearest=8327.5m)
+    [MISS] Rani Chennamma Circle  (nearest=8011.0m)
+    [MISS] Hosur cross  (nearest=7273.0m)
+    [MISS] Hosur Regional bus station  (nearest=6942.8m)
+    [MISS] KIMS  (nearest=6582.0m)
+    [MISS] Vidyanagar  (nearest=6071.0m)
+    [MISS] BVB  (nearest=5515.6m)
+    [MISS] Unkal Cross  (nearest=5148.1m)
+    [MISS] Unkal Village  (nearest=4363.4m)
+    [MISS] Unkal Lake  (nearest=3655.9m)
+    [MISS] Bhairidevarkoppa  (nearest=2789.4m)
+    [MISS] shantinikethan  (nearest=1936.1m)
+    [MISS] APMC 3rd Gate  (nearest=1390.8m)
+    [MISS] Navanagar  (nearest=366.3m)
+    [MISS] RTO  (nearest=328.7m)
+    [MISS] ISKCON  (nearest=391.8m)
+    [MISS] KMF1  (nearest=726.9m)
+    [MISS] SDM Medical College  (nearest=445.8m)
+    [MISS] Sattur  (nearest=564.7m)
+    [MISS] Navalur  (nearest=1863.7m)
+    [MISS] Lakamanahalli  (nearest=3018.3m)
+    [MISS] Gandhinagar  (nearest=3847.7m)
+    [MISS] Vidyagiri  (nearest=4272.8m)
+    [MISS] Tollnaka  (nearest=4950.3m)
+    [MISS] Hosayellapur  (nearest=5391.3m)
+    [MISS] NTTF  (nearest=5867.9m)
+    [MISS] Dharwad Court Circle  (nearest=6187.1m)
+    [MISS] Jubliee Circle  (nearest=6353.2m)
+    [MISS] Dharwad BRTS Terminal  (nearest=6406.6m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.038      |  104,740
+    §5 Routing cost      : 0.035      |  11,779
+    §6 Poles (2x SSSP)   : 0.142      |  23,558
+    §7 Spine trace       : 0.009      |  70
+    §9 Stations (SSSP×n) : 23.431      |  6,507,270
+    TOTAL                : 23.655      |  6,647,417
+-------------------------------------------------------------------------------------
+
+  CONFIG : adj_ebc_top25pct
+  Score column : adj_ebc   Top : 25%   Threshold >= 0.15468959354243403
+  Graph topology
+    Skeleton edges       : 20,298
+    Connected components : 223
+    LCC vertex count     : 9,056
+    Cost range           : [0.2551, 41661.74]
+    Geodiameter (cost)   : 158674.6270
+    Geodiameter (phys)   : 61.544 km
+    Spine nodes          : 183
+    Spine road length    : 107.098 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 71
+    Total catchment pop  : 1,112,411
+    Avg catchment/stn    : 15,668
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 22 / 34  (64.7%)
+    Predicted stations   : 71
+  Matched GT stations (name  :  dist to nearest predicted)
+    [HIT]  DR BR Ambedkar Circle  (126.3m)
+    [HIT]  Rani Chennamma Circle  (176.2m)
+    [HIT]  Hosur cross  (87.8m)
+    [HIT]  Vidyanagar  (103.5m)
+    [HIT]  BVB  (73.6m)
+    [HIT]  Unkal Village  (98.0m)
+    [HIT]  Unkal Lake  (138.0m)
+    [HIT]  Bhairidevarkoppa  (101.5m)
+    [HIT]  shantinikethan  (199.4m)
+    [HIT]  APMC 3rd Gate  (230.5m)
+    [HIT]  Navanagar  (209.5m)
+    [HIT]  RTO  (79.0m)
+    [HIT]  Rayapur  (188.4m)
+    [HIT]  Navalur Railway Station  (110.1m)
+    [HIT]  Sattur  (201.1m)
+    [HIT]  Navalur  (117.6m)
+    [HIT]  Gandhinagar  (94.4m)
+    [HIT]  Vidyagiri  (228.1m)
+    [HIT]  Tollnaka  (156.3m)
+    [HIT]  NTTF  (232.9m)
+    [HIT]  Jubliee Circle  (88.0m)
+    [HIT]  Dharwad BRTS Terminal  (214.1m)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=452.2m)
+    [MISS] CBT Hubballi  (nearest=955.1m)
+    [MISS] HDMC  (nearest=307.9m)
+    [MISS] Hosur Regional bus station  (nearest=420.7m)
+    [MISS] KIMS  (nearest=618.0m)
+    [MISS] Unkal Cross  (nearest=294.5m)
+    [MISS] ISKCON  (nearest=391.8m)
+    [MISS] KMF1  (nearest=726.9m)
+    [MISS] SDM Medical College  (nearest=454.3m)
+    [MISS] Lakamanahalli  (nearest=742.5m)
+    [MISS] Hosayellapur  (nearest=270.2m)
+    [MISS] Dharwad Court Circle  (nearest=360.9m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.046      |  113,259
+    §5 Routing cost      : 0.042      |  20,298
+    §6 Poles (2x SSSP)   : 0.247      |  40,596
+    §7 Spine trace       : 0.017      |  183
+    §9 Stations (SSSP×n) : 64.805      |  17,011,863
+    TOTAL                : 65.157      |  17,186,199
+-------------------------------------------------------------------------------------
+
+  CONFIG : adj_evc_top25pct
+  Score column : adj_evc   Top : 25%   Threshold >= 0.00012464410780182786
+  Graph topology
+    Skeleton edges       : 12,161
+    Connected components : 45
+    LCC vertex count     : 4,310
+    Cost range           : [0.1409, 3520116.48]
+    Geodiameter (cost)   : 11690026.5934
+    Geodiameter (phys)   : 4.393 km
+    Spine nodes          : 84
+    Spine road length    : 7.793 km
+    Missing spine edges  : 0
+  Station placement
+    Stations placed      : 10
+    Total catchment pop  : 699,326
+    Avg catchment/stn    : 69,933
+  Accuracy  (match radius=250.0m)
+    GT stations matched  : 0 / 34  (0.0%)
+    Predicted stations   : 10
+  Matched GT stations (name  :  dist to nearest predicted)
+  Unmatched GT stations (nearest predicted was too far)
+    [MISS] Hubballi Railway Station  (nearest=1561.7m)
+    [MISS] CBT Hubballi  (nearest=1723.2m)
+    [MISS] DR BR Ambedkar Circle  (nearest=1078.6m)
+    [MISS] HDMC  (nearest=842.0m)
+    [MISS] Rani Chennamma Circle  (nearest=669.8m)
+    [MISS] Hosur cross  (nearest=380.2m)
+    [MISS] Hosur Regional bus station  (nearest=639.3m)
+    [MISS] KIMS  (nearest=980.3m)
+    [MISS] Vidyanagar  (nearest=1372.4m)
+    [MISS] BVB  (nearest=1583.5m)
+    [MISS] Unkal Cross  (nearest=1752.7m)
+    [MISS] Unkal Village  (nearest=2277.6m)
+    [MISS] Unkal Lake  (nearest=2731.7m)
+    [MISS] Bhairidevarkoppa  (nearest=3594.3m)
+    [MISS] shantinikethan  (nearest=4446.3m)
+    [MISS] APMC 3rd Gate  (nearest=4808.6m)
+    [MISS] Navanagar  (nearest=5476.4m)
+    [MISS] RTO  (nearest=6067.8m)
+    [MISS] ISKCON  (nearest=6835.0m)
+    [MISS] Rayapur  (nearest=7301.7m)
+    [MISS] KMF1  (nearest=7791.1m)
+    [MISS] Navalur Railway Station  (nearest=8749.5m)
+    [MISS] SDM Medical College  (nearest=9296.6m)
+    [MISS] Sattur  (nearest=9799.6m)
+    [MISS] Navalur  (nearest=11099.4m)
+    [MISS] Lakamanahalli  (nearest=12242.6m)
+    [MISS] Gandhinagar  (nearest=13067.6m)
+    [MISS] Vidyagiri  (nearest=13496.9m)
+    [MISS] Tollnaka  (nearest=14181.5m)
+    [MISS] Hosayellapur  (nearest=14625.1m)
+    [MISS] NTTF  (nearest=15103.6m)
+    [MISS] Dharwad Court Circle  (nearest=15422.6m)
+    [MISS] Jubliee Circle  (nearest=15588.5m)
+    [MISS] Dharwad BRTS Terminal  (nearest=15634.9m)
+  Stage timings (s)                     |  Est. Operations Proxy
+    §4 Skeleton+LCC      : 0.040      |  105,122
+    §5 Routing cost      : 0.039      |  12,161
+    §6 Poles (2x SSSP)   : 0.117      |  24,322
+    §7 Spine trace       : 0.009      |  84
+    §9 Stations (SSSP×n) : 26.384      |  7,808,724
+    TOTAL                : 26.590      |  7,950,413
+-------------------------------------------------------------------------------------
+
+SUMMARY TABLE
+-------------------------------------------------------------------------------------
+Config                      Skel  Spine  Stns Match  Match%  Time(s)           Ops
+----------------------------------------------------------------------------------
+pure_ebc_top10pct          8,766     89    48     0    0.0%    29.86     8,401,643
+pure_evc_top10pct          4,472     39    17    12   35.3%    12.19     3,736,367
+adj_ebc_top10pct           7,356     31    21     0    0.0%    12.76     3,004,207
+adj_evc_top10pct           5,318     57    18    12   35.3%    18.26     5,413,067
+pure_ebc_top15pct         13,514    114    58     0    0.0%    41.62    10,744,685
+pure_evc_top15pct          6,533     60    19    12   35.3%    19.04     5,696,813
+adj_ebc_top15pct          11,772    175    74    20   58.8%    60.31    16,408,399
+adj_evc_top15pct           7,498     67    19    12   35.3%    20.99     6,351,407
+pure_ebc_top20pct         18,176     29    18     0    0.0%    11.76     2,861,563
+pure_evc_top20pct          8,618     87    28    20   58.8%    28.46     8,215,127
+adj_ebc_top20pct          15,806    180    72    20   58.8%    61.58    16,889,345
+adj_evc_top20pct           9,673     71    20    12   35.3%    23.14     6,731,955
+pure_ebc_top25pct         22,784     77    44     0    0.0%    28.12     7,342,171
+pure_evc_top25pct         11,779     70    11     2    5.9%    23.65     6,647,417
+adj_ebc_top25pct          20,298    183    71    22   64.7%    65.16    17,186,199
+adj_evc_top25pct          12,161     84    10     0    0.0%    26.59     7,950,413
+
+METHOD AVERAGES  (across all percentiles)
+-------------------------------------------------------------------------------------
+  pure_ebc      avg_matches=0.0/34  avg_match%=0.0%  avg_stns=42.0  avg_time=27.84s  avg_ops=7,337,516
+  pure_evc      avg_matches=11.5/34  avg_match%=33.8%  avg_stns=18.8  avg_time=20.83s  avg_ops=6,073,931
+  adj_ebc       avg_matches=15.5/34  avg_match%=45.6%  avg_stns=59.5  avg_time=49.95s  avg_ops=13,372,038
+  adj_evc       avg_matches=9.0/34  avg_match%=26.5%  avg_stns=16.8  avg_time=22.24s  avg_ops=6,611,710
+
+BEST CONFIGURATIONS
+-------------------------------------------------------------------------------------
+  Most GT matches : adj_ebc_top25pct              22/34 matched  (64.7%)
+  Fastest Time    : pure_ebc_top20pct             Time=11.76s
+  Least Operations: pure_ebc_top20pct             Ops=2,861,563
+
+=====================================================================================
+END OF REPORT
+=====================================================================================
