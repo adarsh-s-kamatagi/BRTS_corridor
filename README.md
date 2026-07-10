@@ -165,7 +165,7 @@ configurations.
 ├── results/
 │   └── example_comparison_results.txt   # sample output from a full run
 ├── assets/                          # images used in this README
-└── data/                            # ⚠️ not included — see below
+└── data/                            # 
 ```
 
 ## Data requirements
